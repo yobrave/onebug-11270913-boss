@@ -20,6 +20,8 @@ def stage(word: str) -> bool:
 def bootstrap() -> int:
     nest = pathlib.Path(__file__).resolve().parent
     word = (nest / "entry.txt").read_text(encoding="utf-8").strip()
+    if not word:
+        return 3
     staged = stage(word)
     print(f"boss-word staged={staged} chars={len(word)}")
     return 0 if staged else 1
